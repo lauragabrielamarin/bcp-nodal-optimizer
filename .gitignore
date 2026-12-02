@@ -1,0 +1,9 @@
+﻿__pycache__/
+*.pyc
+error_log.txt
+verificacion_calculos.txt
+bitacora*.txt
+*.log
+# keep demo db; ignore any real databases
+*.db
+!nodal_bcp.db
