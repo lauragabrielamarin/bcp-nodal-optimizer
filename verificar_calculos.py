@@ -96,7 +96,7 @@ def parte_a() -> None:
     titulo("A4. IPR (Vogel / Bendakhlia-Aziz y lineal)")
     ipr1 = mn.IPR("PRUEBA", 0.69, 1.0, 0.0, pr=425.0, pb=544.0)           # P* < Pb: todo bifásico
     comprobar("q(Pwf = P*) = 0", 0.0, float(ipr1.q(425.0)), 1e-6)
-    comprobar("qmax = J·P*/(V+(1−V)·n) con P* ≤ Pb", 0.69 * 425.0 / (0.2 + 0.8 * 2.0), ipr1.qmax, 1e-9, "XX2-08: 162.9 BNPD")
+    comprobar("qmax = J·P*/(V+(1−V)·n) con P* ≤ Pb", 0.69 * 425.0 / (0.2 + 0.8 * 2.0), ipr1.qmax, 1e-9, "hand calculation: 162.9 BNPD")
     ipr2 = mn.IPR("PRUEBA", 0.69, 1.0, 0.0, pr=1200.0, pb=544.0)          # P* > Pb: lineal + Vogel
     eps = 1e-6
     q_sobre, q_bajo = float(ipr2.q(544.0 + eps)), float(ipr2.q(544.0 - eps))

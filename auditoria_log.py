@@ -16,7 +16,7 @@ Uso
 ---
     from auditoria_log import obtener_bitacora
     log = obtener_bitacora()
-    log.decision("motor_pvt", "Se eligió De Ghetto para Pb (EAP 8.2 %)", id_pozo="XX2-05")
+    log.decision("motor_pvt", "Se eligió De Ghetto para Pb (EAP 8.2 %)", id_pozo="DEMO-05")
     log.exportar_txt("bitacora.txt")
 
 La bitácora vive en memoria (para mostrarla en vivo en la GUI mediante `suscribir`) y,

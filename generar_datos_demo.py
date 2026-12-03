@@ -14,19 +14,21 @@ Usage
 
 Outputs
 -------
-    nodal_bcp.db                              SQLite database ready to use
+    nodal_bcp.db                              SQLite database ready to use (git-ignored)
+    demo_data/demo_nodal_bcp.db               copy of the demo database (versioned)
     demo_data/Manual_Data_Template_DEMO.xlsx  template filled with the synthetic values (re-importable)
     demo_data/Manual_Data_Template_BLANK.xlsx empty template to type your own data
     demo_data/*.csv                           the synthetic tests / downhole-sensor series, for reference
 
 Demo wells (all synthetic):
-    XX2-01  Sand A  has its own lab PVT sample          -> PVT level 1 (own sample)
-    XX2-02  Sand A  no sample, inherits from XX2-01     -> PVT level 2 (inherited by sand)
-    XX2-03  Sand B  no sample for the sand              -> PVT level 3 (synthetic correlations)
-    XX2-04  Sand B  idem
+    DEMO-01  Sand A  has its own lab PVT sample          -> PVT level 1 (own sample)
+    DEMO-02  Sand A  no sample, inherits from DEMO-01     -> PVT level 2 (inherited by sand)
+    DEMO-03  Sand B  no sample for the sand              -> PVT level 3 (synthetic correlations)
+    DEMO-04  Sand B  idem
 """
 from __future__ import annotations
 
+import shutil
 import sys
 from datetime import date, timedelta
 from pathlib import Path
@@ -89,15 +91,15 @@ def construir(ruta_db: Path) -> BaseDatos:
             print("catalogo:", err)
 
     pozos = [  # id, sand, Tyac, Pest, kh, kv, TVD arena, MD arena, TVD pump, MD pump, API, pump model, rpm0
-        ("XX2-01", "Sand A", 115, 520, 3500, 1200, 1650, 4900, 1371, 1480, 8.0, ("DEMOPUMP", "D-30-1500", 3.0), 160),
-        ("XX2-02", "Sand A", 115, 540, 3200, 1100, 1700, 5000, 1400, 1520, 8.2, ("DEMOPUMP", "D-30-1500", 3.0), 180),
-        ("XX2-03", "Sand B", 110, 480, 4000, 1500, 1600, 4700, 1350, 1450, 7.9, ("DEMOPUMP", "D-45-1800", 4.5), 140),
-        ("XX2-04", "Sand B", 110, 500, 2800, 900, 1620, 4800, 1360, 1470, 8.1, ("DEMOPUMP", "D-45-1800", 4.5), 150),
+        ("DEMO-01", "Sand A", 115, 520, 3500, 1200, 1650, 4900, 1371, 1480, 8.0, ("DEMOPUMP", "D-30-1500", 3.0), 160),
+        ("DEMO-02", "Sand A", 115, 540, 3200, 1100, 1700, 5000, 1400, 1520, 8.2, ("DEMOPUMP", "D-30-1500", 3.0), 180),
+        ("DEMO-03", "Sand B", 110, 480, 4000, 1500, 1600, 4700, 1350, 1450, 7.9, ("DEMOPUMP", "D-45-1800", 4.5), 140),
+        ("DEMO-04", "Sand B", 110, 500, 2800, 900, 1620, 4800, 1360, 1470, 8.1, ("DEMOPUMP", "D-45-1800", 4.5), 150),
     ]
     hoy = date(2025, 1, 31)
     pruebas, sensor, bombas = [], [], []
     for k, (pz, arena, tyac, pest, kh, kv, tvda, mda, tvdb, mdb, api, (marca, modelo, cap), rpm0) in enumerate(pozos):
-        db.asegurar_pozo(pz, codigo_oficial=f"ZJ6-{9000 + k:04d}", arena=arena, macolla="DM-1")
+        db.asegurar_pozo(pz, codigo_oficial=f"OFC-{9000 + k:04d}", arena=arena, macolla="DM-1")
         ok, err = db.guardar_manual("geometria_pozo", dict(
             id_pozo=pz, tyac_f=tyac, tcabezal_f=95, presion_estatica_psi=pest, longitud_horizontal_ft=3000,
             espesor_neto_ft=45, kh_md=kh, kv_md=kv, tvd_arena_ft=tvda, md_arena_ft=mda, tvd_bomba_ft=tvdb,
@@ -149,13 +151,14 @@ def construir(ruta_db: Path) -> BaseDatos:
     db.reemplazar_filas("sensor_fondo", df_s)
 
     # One lab sample for Sand A only (tiers 1/2 and 3 can all be exercised)
-    m = muestra_sintetica("XX2-01", "Sand A", api=8.0, rs=45.0, pb=450.0, tyac=115.0, mu130=9000.0)
+    m = muestra_sintetica("DEMO-01", "Sand A", api=8.0, rs=45.0, pb=450.0, tyac=115.0, mu130=9000.0)
     db.guardar_pvt_lab(m["cab"], m["puntos"], silencioso=True)
 
     out = CARPETA / "demo_data"
     out.mkdir(exist_ok=True)
     df_p.to_csv(out / "well_tests_DEMO.csv", index=False)
     df_s.to_csv(out / "downhole_sensor_DEMO.csv", index=False)
+    shutil.copy(ruta_db, out / "demo_nodal_bcp.db")                          # tracked copy; the root DB is git-ignored
     exportar_plantilla_manual(out / "Manual_Data_Template_DEMO.xlsx", db)
     exportar_plantilla_manual(out / "Manual_Data_Template_BLANK.xlsx", None)
     return db

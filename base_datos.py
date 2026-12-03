@@ -190,12 +190,12 @@ def _O(clave, etiqueta, opciones, requerido="OPCIONAL", defecto=None, ejemplo=""
                      defecto, ejemplo, ayuda, modulo)
 
 
-_ID_POZO = CampoSpec("id_pozo", "Pozo", "", "texto", "OBLIGATORIO", ejemplo="XX2-05",
-                     ayuda="Nombre corto del pozo, formato XX2-05 (mayúsculas, guion, 2 dígitos).",
+_ID_POZO = CampoSpec("id_pozo", "Pozo", "", "texto", "OBLIGATORIO", ejemplo="DEMO-05",
+                     ayuda="Nombre corto del pozo, formato DEMO-05 (mayúsculas, guion, 2 dígitos).",
                      es_clave=True)
 
 GRADOS_CABILLA = ("C", "D", "K", "KD", "HL", "EL", "FG", "OTRO")
-ARENAS_CONOCIDAS = ("Oligoceno", "Arenas Basales", "Otra")
+ARENAS_CONOCIDAS = ("Sand A", "Sand B", "Otra")
 
 ENTIDADES: Dict[str, EntidadSpec] = {
     # ------------------------------------------------------------------ BOMBAS
@@ -292,9 +292,9 @@ ENTIDADES: Dict[str, EntidadSpec] = {
         "pvt_lab", "Muestra PVT de laboratorio (cabecera)", "pvt_laboratorio", ("id_muestra",), (
             _T("id_muestra", "Identificador de la muestra", "OBLIGATORIO", "DEMO-A", "Normalmente el pozo muestreado.", "PVT", True),
             _T("pozo_origen", "Pozo muestreado", "OBLIGATORIO", "DEMO-A", "Si coincide con un pozo del estudio, ese pozo usa Nivel 1.", "PVT"),
-            _O("arena", "Arena productora", ARENAS_CONOCIDAS, "OBLIGATORIO", None, "Arenas Basales",
+            _O("arena", "Arena productora", ARENAS_CONOCIDAS, "OBLIGATORIO", None, "Sand A",
                "Debe coincidir con la columna ARENA del Cierre para poder heredarse (Nivel 2).", "PVT"),
-            _T("macolla", "Macolla / clúster", "OPCIONAL", "DM-1"),
+            _T("macolla", "Pad / cluster", "OPCIONAL", "DM-1"),
             _F("api60", "°API a 60 °F", "°API", "OBLIGATORIO", 5, 25, None, "7.9", "", "PVT"),
             _F("rs_flash_pcn_bn", "Rs (liberación flash 1 etapa)", "scf/STB", "OBLIGATORIO", 1, 600, None, "41.8", "", "PVT"),
             _F("pb_psia", "Presión de burbuja", "psia", "OBLIGATORIO", 14.7, 4000, None, "417", "", "PVT"),
@@ -602,7 +602,7 @@ class BaseDatos:
     def validar(self, entidad: str, datos: Dict[str, Any]) -> Tuple[Dict[str, Any], List[str]]:
         """
         Valida y normaliza un registro manual según `ENTIDADES[entidad]`.
-        Devuelve (registro_limpio, lista_de_errores). Acepta '1.500', '2,83', ' xx2-05 ', etc.
+        Devuelve (registro_limpio, lista_de_errores). Acepta '1.500', '2,83', ' demo-05 ', etc.
         Los campos vacíos quedan en None (los OBLIGATORIOS faltantes NO son error aquí: se
         reportan con `campos_faltantes`, para poder guardar datos parciales).
         """
@@ -641,8 +641,8 @@ class BaseDatos:
                 txt = re.sub(r"\s+", " ", str(bruto).strip())
                 if c.clave == "id_pozo":
                     txt = txt.upper().replace("_", "-").replace(" ", "-")
-                    if not re.fullmatch(r"[A-Z]{2}\d-\d{1,3}", txt):
-                        errores.append(f"Pozo: '{bruto}' no tiene el formato XX2-05.")
+                    if not re.fullmatch(r"[A-Z]{2,6}\d?-\d{1,3}", txt):
+                        errores.append(f"Pozo: '{bruto}' no tiene el formato DEMO-05.")
                         limpio[c.clave] = None
                         continue
                     pre, n = txt.split("-")

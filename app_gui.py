@@ -598,7 +598,7 @@ def _ay_pvt_origen(an, sv) -> Ayuda:
                  why + "\n\nRegla de decisión (en este orden): 1) muestra con pozo de origen = este pozo; 2) muestra de la misma arena; "
                  "3) PVT sintético.\nTexto registrado en la bitácora: «Pozo sin muestra PVT propia — Propiedades generadas mediante: "
                  "Heredado de Arena [X] / Synthetic extra-heavy PVT».",
-                 v, ["La asignación pozo→arena (Oligoceno / Arenas Basales) viene del REPORTE/Cierre: si está mal, se hereda el laboratorio equivocado.",
+                 v, ["La asignación pozo→arena (Sand A / Sand B) viene del REPORTE/Cierre: si está mal, se hereda el laboratorio equivocado.",
                      "γg usa 0.64 por defecto si no se cargó (default value)."],
                  ["Confirme con geología la arena de cada pozo.", "Cuando lleguen nuevos laboratorios, cárguelos y vuelva a analizar: pueden cambiar el nivel."],
                  "motor_pvt.py → ResolverPVT.resolver()")

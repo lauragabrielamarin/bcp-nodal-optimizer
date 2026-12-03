@@ -19,11 +19,11 @@ independientes) y los deja normalizados en 'nodal_bcp.db':
 
 Qué resuelve este módulo (trampas reales detectadas en el Excel modelo):
   * Detecta dinámicamente la fila de encabezado (fila que contiene 'POZO'); ignora filas
-    decorativas, super-encabezados combinados y filas de totales ('TOTAL XX2: 6').
+    decorativas, super-encabezados combinados y filas de totales ('TOTAL DEMO: 6').
   * Encabezados repetidos ('PIP (PSI)' en sensor y en nivel; 'Qo (BPD)' disponible vs potencial):
     se desambiguan con la fila de GRUPO (celdas combinadas) situada encima.
   * REPORTE y Cierre tienen invertidas las columnas 'POZO' y 'NOMBRE OFICIAL/LOC.':
-    el pozo se reconoce por su PATRÓN (XX2-02 vs ZJ6-0001), no por el título de la columna.
+    el pozo se reconoce por su PATRÓN (DEMO-02 vs OFC-0001), no por el título de la columna.
   * Formato venezolano: '1.371' -> 1371.0 (columnas de miles) ; '2,83' -> 2.83 ; '-' y
     'SIN PIP VALIDA' -> NaN. Fracciones vs porcentajes (0.59 vs 59) unificadas a fracción.
   * Fecha del REPORTE: se deduce como FECHA ACTIVACION + RUN DAY (coincide en los 6 pozos).
@@ -73,19 +73,19 @@ def normalizar_texto(s: Any) -> str:
     return re.sub(r"\s+", " ", t).strip().upper()
 
 
-_RE_ID_POZO = re.compile(r"^([A-Z]{2}\d)[-_ ]\s*0*(\d{1,3})$")
-_RE_COD_OFICIAL = re.compile(r"^(ZJ\d)-?(\d{4})$")
+_RE_ID_POZO = re.compile(r"^([A-Z]{2,6}\d?)[-_ ]\s*0*(\d{1,3})$")
+_RE_COD_OFICIAL = re.compile(r"^([A-Z]{2,6}\d?)-?(\d{4})$")
 
 
 def normalizar_id_pozo(x: Any) -> Optional[str]:
-    """'xx2 5', 'XX2_05', 'XX2-5' -> 'XX2-05'. Devuelve None si no tiene forma de pozo."""
+    """'demo 5', 'DEMO_05', 'DEMO-5' -> 'DEMO-05'. Devuelve None si no tiene forma de pozo."""
     t = normalizar_texto(x)
     m = _RE_ID_POZO.match(t)
     return f"{m.group(1)}-{int(m.group(2)):02d}" if m else None
 
 
 def normalizar_codigo_oficial(x: Any) -> Optional[str]:
-    """'ZJ60001' / 'ZJ6-0001' -> 'ZJ6-0001'."""
+    """'OFC0001' / 'OFC-0001' -> 'OFC-0001'."""
     m = _RE_COD_OFICIAL.match(normalizar_texto(x))
     return f"{m.group(1)}-{m.group(2)}" if m else None
 
@@ -882,7 +882,7 @@ def exportar_plantilla_manual(ruta: str | Path, db: Optional[BaseDatos] = None) 
         "• Fila 1: nombres de campo (NO modificar).  Fila 2: formato/unidad/rango.  Fila 3: ejemplo.  Datos desde la fila 4.",
         "• Encabezado ROJO = obligatorio para calcular; ÁMBAR = recomendado; GRIS = opcional.",
         "• Números: se aceptan '2,83', '2.83' y miles con punto ('1.500') en profundidades/permeabilidades.",
-        "• Pozos: formato XX2-05.  No deje filas de ejemplo con datos reales mezclados.",
+        "• Pozos: formato DEMO-05.  No deje filas de ejemplo con datos reales mezclados.",
         "• Al terminar guarde el archivo e impórtelo desde la pestaña 'Ingesta y Base de Datos' (o con el módulo de ingesta).",
         "• Los datos ya guardados en la base de datos aparecen precargados; solo complete lo que falta.",
         "• PVT_Lab_Puntos: puntos de viscosidad (tipo MUERTO: temp_f+visc_cp; VIVO: temp_f+presion_psi+visc_cp; "

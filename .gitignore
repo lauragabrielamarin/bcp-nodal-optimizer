@@ -4,6 +4,6 @@ error_log.txt
 verificacion_calculos.txt
 bitacora*.txt
 *.log
-# keep demo db; ignore any real databases
+# real/working databases are never committed; only the synthetic copy in demo_data/
 *.db
-!nodal_bcp.db
+!demo_data/demo_nodal_bcp.db

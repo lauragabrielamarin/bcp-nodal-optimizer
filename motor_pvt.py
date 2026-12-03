@@ -8,7 +8,7 @@ con diluente (extra-heavy oil field).
 ÁRBOL DE RESPALDO (de mayor a menor precisión) - lo decide `ResolverPVT.resolver(id_pozo)`:
 
   Nivel 1  PVT propio del pozo      -> hay muestra de laboratorio con pozo_origen == pozo.
-  Nivel 2  PVT heredado por ARENA   -> otro pozo de la misma arena (Oligoceno / Arenas Basales)
+  Nivel 2  PVT heredado por ARENA   -> otro pozo de la misma arena (Sand A / Sand B)
                                        tiene laboratorio; se hereda y se ajusta por T del pozo.
   Nivel 3  PVT SINTÉTICO XHO        -> ninguna muestra para la arena: correlaciones de crudo
                                        extrapesado (selección por EAP global si existe algún
@@ -93,7 +93,7 @@ def pb_de_ghetto(rs, sgg, t, api):
 
 
 def pb_lcr(rs, sgg, t, api):
-    """López-Castillo-Rojas (2014), XHO (Arecuna/Bare): Pb = 92.8034 + 6.77638·(Rs/γg) + 0.688117·T − 24.0569·API."""
+    """López-Castillo-Rojas (2014), extra-heavy oil: Pb = 92.8034 + 6.77638·(Rs/γg) + 0.688117·T − 24.0569·API."""
     return 92.8034 + 6.77638 * (np.asarray(rs, float) / sgg) + 0.688117 * t - 24.0569 * api
 
 

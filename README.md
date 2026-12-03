@@ -1,7 +1,7 @@
 ﻿# PCP Nodal Optimizer (VFD speed optimization for extra-heavy oil wells)
 
 Desktop tool for **nodal analysis and VFD speed (RPM) optimization of Progressing Cavity Pump (PCP/BCP) wells**
-in extra-heavy oil fields (Orinoco Belt type).
+in extra-heavy oil fields.
 
 > **Public version.** All operator-, field- and laboratory-specific data (real PVT reports, well records,
 > names, production history) has been removed. The repository ships only a **100 % synthetic demo dataset**.
@@ -17,7 +17,7 @@ in extra-heavy oil fields (Orinoco Belt type).
 ## Quick start
 ```bash
 pip install -r requirements.txt
-python generar_datos_demo.py     # builds nodal_bcp.db with synthetic wells (already included)
+python generar_datos_demo.py     # builds nodal_bcp.db with synthetic wells
 python main.py                   # launches the GUI on the demo database
 python verificar_calculos.py --db nodal_bcp.db   # arithmetic self-checks
 ```
@@ -41,3 +41,4 @@ To use your own data: fill the blank template (row 1 = field names, row 2 = form
 
 ## License
 MIT (add your name in `LICENSE` before publishing).
+
